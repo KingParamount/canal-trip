@@ -4,11 +4,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 1\n10th Aug\nSharon joins\n7 locks",
+    "label": "Start of Day 1\n10th Aug\nSharon joins",
     "day": 1,
     "date": "10th Aug",
     "crew": "Sharon joins",
-    "locks": "7 locks"
+    "locks": "7 locks",
+    "short": "10 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -21,11 +22,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 2\n11th Aug\n13 locks",
+    "label": "Start of Day 2\n11th Aug",
     "day": 2,
     "date": "11th Aug",
     "crew": "",
-    "locks": "13 locks"
+    "locks": "13 locks",
+    "short": "11 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -38,11 +40,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 3\n12th Aug\nChevvy and Mum join\n13 locks",
+    "label": "Start of Day 3\n12th Aug\nChevvy and Mum join",
     "day": 3,
     "date": "12th Aug",
     "crew": "Chevvy and Mum join",
-    "locks": "13 locks"
+    "locks": "13 locks",
+    "short": "12 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -55,11 +58,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 4\n13th August\nSharon leaves\n12 locks",
+    "label": "Start of Day 4\n13th August\nSharon leaves",
     "day": 4,
     "date": "13th August",
     "crew": "Sharon leaves",
-    "locks": "12 locks"
+    "locks": "12 locks",
+    "short": "13 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -72,11 +76,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 5\n14th Aug\n21 locks",
+    "label": "Start of Day 5\n14th Aug",
     "day": 5,
     "date": "14th Aug",
     "crew": "",
-    "locks": "21 locks"
+    "locks": "21 locks",
+    "short": "14 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -89,11 +94,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 6\n15th Aug\n20 locks",
+    "label": "Start of Day 6\n15th Aug",
     "day": 6,
     "date": "15th Aug",
     "crew": "",
-    "locks": "20 locks"
+    "locks": "20 locks",
+    "short": "15 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -106,11 +112,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 7\n16th Aug\nChevvy and Mum leave\nNo locks",
+    "label": "Start of Day 7\n16th Aug\nChevvy and Mum leave",
     "day": 7,
     "date": "16th Aug",
     "crew": "Chevvy and Mum leave",
-    "locks": "No locks"
+    "locks": "No locks",
+    "short": "16 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -127,7 +134,8 @@
     "day": 8,
     "date": "17th Aug",
     "crew": "Lucy joins",
-    "locks": ""
+    "locks": "",
+    "short": "17 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -144,7 +152,8 @@
     "day": 8,
     "date": "17th to 20th Aug",
     "crew": "Fannying about on the BCN with Lucy",
-    "locks": ""
+    "locks": "",
+    "short": "17\u201320 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -161,7 +170,8 @@
     "day": 11,
     "date": "20th to 22nd Aug",
     "crew": "Lucy leaves, Shane joins; Fannying about on the BCN part 2; Ending at Salford Junction",
-    "locks": ""
+    "locks": "",
+    "short": "20\u201322 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -174,11 +184,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 14\n23rd Aug\nShane leaves\nCatherine joins\n14 locks",
+    "label": "Start of Day 14\n23rd Aug\nShane leaves\nCatherine joins",
     "day": 14,
     "date": "23rd Aug",
     "crew": "Shane leaves; Catherine joins",
-    "locks": "14 locks"
+    "locks": "14 locks",
+    "short": "23 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -191,11 +202,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 15\n24th Aug\n4 locks",
+    "label": "Start of Day 15\n24th Aug",
     "day": 15,
     "date": "24th Aug",
     "crew": "",
-    "locks": "4 locks"
+    "locks": "4 locks",
+    "short": "24 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -208,11 +220,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 16\n25th Aug\nCatherine leaves\nPaul joins\n9 locks",
+    "label": "Start of Day 16\n25th Aug\nCatherine leaves\nPaul joins",
     "day": 16,
     "date": "25th Aug",
     "crew": "Catherine leaves; Paul joins",
-    "locks": "9 locks"
+    "locks": "9 locks",
+    "short": "25 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -225,11 +238,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 17\n26th Aug\n1 lock",
+    "label": "Start of Day 17\n26th Aug",
     "day": 17,
     "date": "26th Aug",
     "crew": "",
-    "locks": "1 lock"
+    "locks": "1 lock",
+    "short": "26 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -242,11 +256,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 18\n27th Aug\n9 locks",
+    "label": "Start of Day 18\n27th Aug",
     "day": 18,
     "date": "27th Aug",
     "crew": "",
-    "locks": "9 locks"
+    "locks": "9 locks",
+    "short": "27 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -259,11 +274,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 19\n28th Aug\n7 locks",
+    "label": "Start of Day 19\n28th Aug",
     "day": 19,
     "date": "28th Aug",
     "crew": "",
-    "locks": "7 locks"
+    "locks": "7 locks",
+    "short": "28 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -276,11 +292,12 @@
   {
    "type": "Feature",
    "properties": {
-    "label": "Start of Day 20\n29th Aug\n7 locks",
+    "label": "Start of Day 20\n29th Aug",
     "day": 20,
     "date": "29th Aug",
     "crew": "",
-    "locks": "7 locks"
+    "locks": "7 locks",
+    "short": "29 Aug"
    },
    "geometry": {
     "type": "Point",
@@ -297,7 +314,8 @@
     "day": 20,
     "date": "End of 29th Aug",
     "crew": "",
-    "locks": ""
+    "locks": "",
+    "short": "End 29 Aug"
    },
    "geometry": {
     "type": "Point",
