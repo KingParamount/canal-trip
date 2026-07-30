@@ -1,0 +1,311 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 1\n10th Aug\nSharon joins\n7 locks",
+    "day": 1,
+    "date": "10th Aug",
+    "crew": "Sharon joins",
+    "locks": "7 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.8812,
+     52.1007
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 2\n11th Aug\n13 locks",
+    "day": 2,
+    "date": "11th Aug",
+    "crew": "",
+    "locks": "13 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0795,
+     52.2339
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 3\n12th Aug\nChevvy and Mum join\n13 locks",
+    "day": 3,
+    "date": "12th Aug",
+    "crew": "Chevvy and Mum join",
+    "locks": "13 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2221,
+     52.2889
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 4\n13th August\nSharon leaves\n12 locks",
+    "day": 4,
+    "date": "13th August",
+    "crew": "Sharon leaves",
+    "locks": "12 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.4054,
+     52.2737
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 5\n14th Aug\n21 locks",
+    "day": 5,
+    "date": "14th Aug",
+    "crew": "",
+    "locks": "21 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.5997,
+     52.2908
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 6\n15th Aug\n20 locks",
+    "day": 6,
+    "date": "15th Aug",
+    "crew": "",
+    "locks": "20 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.6577,
+     52.2985
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 7\n16th Aug\nChevvy and Mum leave\nNo locks",
+    "day": 7,
+    "date": "16th Aug",
+    "crew": "Chevvy and Mum leave",
+    "locks": "No locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.7586,
+     52.3422
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 8\n17th Aug\nLucy joins",
+    "day": 8,
+    "date": "17th Aug",
+    "crew": "Lucy joins",
+    "locks": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.9119,
+     52.4784
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Days 8 to 11\n17th to 20th Aug\nFannying about on the BCN with Lucy",
+    "day": 8,
+    "date": "17th to 20th Aug",
+    "crew": "Fannying about on the BCN with Lucy",
+    "locks": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.9956,
+     52.5067
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Days 11 to 13\n20th to 22nd Aug\nLucy leaves, Shane joins\nFannying about on the BCN part 2\nEnding at Salford Junction",
+    "day": 11,
+    "date": "20th to 22nd Aug",
+    "crew": "Lucy leaves, Shane joins; Fannying about on the BCN part 2; Ending at Salford Junction",
+    "locks": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.8892,
+     52.5285
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 14\n23rd Aug\nShane leaves\nCatherine joins\n14 locks",
+    "day": 14,
+    "date": "23rd Aug",
+    "crew": "Shane leaves; Catherine joins",
+    "locks": "14 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.8591,
+     52.5084
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 15\n24th Aug\n4 locks",
+    "day": 15,
+    "date": "24th Aug",
+    "crew": "",
+    "locks": "4 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.701,
+     52.6155
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 16\n25th Aug\nCatherine leaves\nPaul joins\n9 locks",
+    "day": 16,
+    "date": "25th Aug",
+    "crew": "Catherine leaves; Paul joins",
+    "locks": "9 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.571,
+     52.5941
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 17\n26th Aug\n1 lock",
+    "day": 17,
+    "date": "26th Aug",
+    "crew": "",
+    "locks": "1 lock"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.4586,
+     52.4897
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 18\n27th Aug\n9 locks",
+    "day": 18,
+    "date": "27th Aug",
+    "crew": "",
+    "locks": "9 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2549,
+     52.3895
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 19\n28th Aug\n7 locks",
+    "day": 19,
+    "date": "28th Aug",
+    "crew": "",
+    "locks": "7 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1911,
+     52.2862
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Start of Day 20\n29th Aug\n7 locks",
+    "day": 20,
+    "date": "29th Aug",
+    "crew": "",
+    "locks": "7 locks"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0433,
+     52.2162
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "End point\nEnd of 29th Aug",
+    "day": 20,
+    "date": "End of 29th Aug",
+    "crew": "",
+    "locks": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.88415,
+     52.10288
+    ]
+   }
+  }
+ ]
+}

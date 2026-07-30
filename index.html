@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer cruise — 10th to 29th August</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16241D;
+    --plate:#E7EAE3;
+    --plate-line:#B9C2B7;
+    --marker:#E8FF3A;
+    --wander:#FF3FA4;
+    --lock:#35443B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink)}
+  #map{position:absolute;inset:0}
+
+  .plate{
+    background:var(--plate);
+    border:2px solid var(--ink);
+    box-shadow:3px 3px 0 rgba(22,36,29,.85);
+  }
+
+  /* Title card, set like a cast-iron canal company plate */
+  #title{
+    position:absolute;top:14px;left:14px;z-index:2;
+    padding:10px 14px 11px;max-width:min(300px,calc(100vw - 28px));
+  }
+  #title h1{
+    font-family:"Zilla Slab",Georgia,serif;font-weight:700;
+    font-size:19px;line-height:1.15;margin:0;letter-spacing:.01em;
+  }
+  #title .rule{height:2px;background:var(--ink);margin:7px 0 6px}
+  #title p{margin:0;font-size:12px;line-height:1.45}
+  #title b{font-weight:600}
+
+  /* Day strip — the roundels are bridge plates, and the sequence is real */
+  #strip{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    display:flex;gap:8px;padding:10px 12px 12px;
+    overflow-x:auto;overscroll-behavior-x:contain;
+    background:linear-gradient(to top,rgba(231,234,227,.96) 62%,rgba(231,234,227,0));
+    scrollbar-width:thin;
+  }
+  .day{
+    flex:0 0 auto;width:48px;height:48px;border-radius:50%;
+    border:2px solid var(--ink);background:var(--plate);
+    font-family:"Zilla Slab",serif;font-weight:700;font-size:17px;
+    color:var(--ink);cursor:pointer;display:grid;place-items:center;
+    transition:background .12s ease,color .12s ease;
+  }
+  .day:hover{background:var(--marker)}
+  .day[aria-pressed="true"]{background:var(--ink);color:var(--plate)}
+  .day.wander{border-style:dashed}
+  .day:focus-visible{outline:3px solid var(--wander);outline-offset:2px}
+
+  #legend{
+    position:absolute;right:14px;top:14px;z-index:2;padding:9px 11px;font-size:11.5px;
+  }
+  #legend div{display:flex;align-items:center;gap:7px;margin:3px 0}
+  #legend i{display:block;width:20px;height:6px;border-radius:3px}
+  #legend .tick{width:7px;height:7px;border-radius:50%;background:var(--lock)}
+
+  .maplibregl-popup-content{
+    background:var(--plate);border:2px solid var(--ink);border-radius:0;
+    box-shadow:3px 3px 0 rgba(22,36,29,.85);padding:11px 13px;font-size:13px;line-height:1.5;
+  }
+  .maplibregl-popup-content .hd{
+    font-family:"Zilla Slab",serif;font-weight:700;font-size:15px;margin-bottom:2px;
+  }
+  .maplibregl-popup-content .dt{border-top:1px solid var(--plate-line);margin-top:6px;padding-top:5px}
+  .maplibregl-popup-tip{display:none}
+  .maplibregl-popup-close-button{font-size:17px;padding:0 6px}
+
+  #loading{
+    position:absolute;inset:0;display:grid;place-items:center;z-index:3;
+    background:var(--plate);font-size:13px;
+  }
+  @media (max-width:520px){
+    #legend{display:none}
+    #title{max-width:calc(100vw - 28px)}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="title" class="plate">
+  <h1>Summer cruise<br>10th – 29th August</h1>
+  <div class="rule"></div>
+  <p><b>149 miles · 137 locks</b> from the Grand Union to Birmingham and home,
+     plus a week loose on the <b>BCN</b>.</p>
+</div>
+
+<div id="legend" class="plate" aria-hidden="true">
+  <div><i style="background:#E8FF3A"></i> Route</div>
+  <div><i style="background:#FF3FA4"></i> BCN wandering</div>
+  <div><i class="tick"></i> Lock</div>
+</div>
+
+<nav id="strip" aria-label="Jump to a day"></nav>
+<div id="loading">Loading the route…</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+  center: [-1.45, 52.35],
+  zoom: 7.6,
+  attributionControl: {compact: true}
+});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'bottom-right');
+
+const load = p => fetch(p).then(r => {
+  if (!r.ok) throw new Error(p + ' — ' + r.status);
+  return r.json();
+});
+
+map.on('load', async () => {
+  let route, bcn, feats, labels;
+  try {
+    [route, bcn, feats, labels] = await Promise.all([
+      load('./route.geojson'), load('./bcn_wander.geojson'),
+      load('./route_features.geojson'), load('./labels.geojson')
+    ]);
+  } catch (err) {
+    document.getElementById('loading').textContent =
+      'Could not load ' + err.message + '. The four .geojson files need to sit beside this page.';
+    return;
+  }
+  document.getElementById('loading').remove();
+
+  // Draw the ink beneath the basemap's own text, so place names read through it
+  const firstLabel = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
+
+  map.addSource('bcn', {type:'geojson', data:bcn});
+  map.addSource('route', {type:'geojson', data:route});
+  map.addSource('feats', {type:'geojson', data:feats});
+  map.addSource('labels', {type:'geojson', data:labels});
+
+  const width = ['interpolate',['linear'],['zoom'], 6,2.5, 9,5, 12,11, 15,20];
+
+  map.addLayer({id:'bcn-ink', type:'line', source:'bcn',
+    layout:{'line-cap':'round','line-join':'round'},
+    paint:{'line-color':'#FF3FA4','line-width':width,'line-opacity':0.45}}, firstLabel);
+
+  map.addLayer({id:'route-ink', type:'line', source:'route',
+    layout:{'line-cap':'round','line-join':'round'},
+    paint:{'line-color':'#E8FF3A','line-width':width,'line-opacity':0.72}}, firstLabel);
+
+  map.addLayer({id:'locks', type:'circle', source:'feats',
+    filter:['==',['get','kind'],'lock'], minzoom:9,
+    paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,1.6,14,3.4],
+           'circle-color':'#35443B','circle-opacity':0.9}});
+
+  map.addLayer({id:'tunnels', type:'circle', source:'feats',
+    filter:['==',['get','kind'],'tunnel'], minzoom:8,
+    paint:{'circle-radius':4,'circle-color':'#E7EAE3',
+           'circle-stroke-width':2,'circle-stroke-color':'#35443B'}});
+
+  map.addLayer({id:'day-dots', type:'circle', source:'labels',
+    paint:{'circle-radius':['interpolate',['linear'],['zoom'],6,5,12,10],
+           'circle-color':'#16241D','circle-stroke-width':2,'circle-stroke-color':'#E7EAE3'}});
+
+  map.addLayer({id:'day-nums', type:'symbol', source:'labels', minzoom:8,
+    layout:{'text-field':['to-string',['get','day']],'text-size':11,
+            'text-font':['Open Sans Bold','Arial Unicode MS Bold'],
+            'text-offset':[0,0.05],'text-allow-overlap':true},
+    paint:{'text-color':'#E7EAE3'}});
+
+  // Fit to everything on first paint
+  const b = new maplibregl.LngLatBounds();
+  for (const fc of [route, bcn]) for (const f of fc.features) {
+    const cs = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    for (const part of cs) for (const c of part) b.extend(c);
+  }
+  map.fitBounds(b, {padding:{top:70,bottom:96,left:40,right:40}, duration:0});
+
+  const popup = new maplibregl.Popup({closeButton:true, offset:14, maxWidth:'270px'});
+
+  function show(feature) {
+    const p = feature.properties;
+    const lines = String(p.label).split('\n');
+    const html = '<div class="hd">' + lines[0] + '</div>' +
+      '<div>' + lines.slice(1).join('<br>') + '</div>' +
+      (p.locks ? '<div class="dt">' + p.locks + ' to the next stop</div>' : '');
+    popup.setLngLat(feature.geometry.coordinates).setHTML(html).addTo(map);
+  }
+
+  map.on('click', 'day-dots', e => show(e.features[0]));
+  map.on('mouseenter', 'day-dots', () => map.getCanvas().style.cursor = 'pointer');
+  map.on('mouseleave', 'day-dots', () => map.getCanvas().style.cursor = '');
+
+  // Day strip
+  const strip = document.getElementById('strip');
+  labels.features.forEach((f, i) => {
+    const head = String(f.properties.label).split('\n')[0];
+    const wander = /Days/.test(head);
+    const btn = document.createElement('button');
+    btn.className = 'day' + (wander ? ' wander' : '');
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', head + ', ' + f.properties.date);
+    btn.textContent = /End point/.test(head) ? '✓' : f.properties.day;
+    btn.onclick = () => {
+      strip.querySelectorAll('.day').forEach(d => d.setAttribute('aria-pressed','false'));
+      btn.setAttribute('aria-pressed','true');
+      map[REDUCED ? 'jumpTo' : 'flyTo']({center:f.geometry.coordinates, zoom:12.5, speed:1.1});
+      show(f);
+    };
+    strip.appendChild(btn);
+  });
+});
+</script>
+</body>
+</html>
