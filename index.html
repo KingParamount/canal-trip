@@ -127,7 +127,7 @@ const map = new maplibregl.Map({
 });
 map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'bottom-right');
 
-const V = '2';   // bump this whenever you re-upload a .geojson
+const V = '3';   // bump this whenever you re-upload a .geojson
 const load = p => fetch(p + '?v=' + V).then(r => {
   if (!r.ok) throw new Error(p + ' — ' + r.status);
   return r.json();
@@ -146,6 +146,24 @@ map.on('load', async () => {
     return;
   }
   document.getElementById('loading').remove();
+
+  // A 1x1-stretchable rounded plate, drawn once and sized to fit each label
+  const R = 13, S = 30, dpi = 2, cv = document.createElement('canvas');
+  cv.width = cv.height = S * dpi;
+  const cx = cv.getContext('2d');
+  cx.scale(dpi, dpi);
+  cx.fillStyle = '#16241D';
+  cx.strokeStyle = '#E7EAE3';
+  cx.lineWidth = 2;
+  cx.beginPath();
+  cx.roundRect(1, 1, S - 2, S - 2, R);
+  cx.fill();
+  cx.stroke();
+  const img = cx.getImageData(0, 0, S * dpi, S * dpi);
+  map.addImage('day-plate',
+    {width: S * dpi, height: S * dpi, data: new Uint8Array(img.data)},
+    {pixelRatio: dpi, stretchX: [[R * dpi, (S - R) * dpi]], stretchY: [[R * dpi, (S - R) * dpi]],
+     content: [R * dpi, 0, (S - R) * dpi, S * dpi]});
 
   // Draw the ink beneath the basemap's own text, so place names read through it
   const firstLabel = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
@@ -175,14 +193,19 @@ map.on('load', async () => {
     paint:{'circle-radius':4,'circle-color':'#E7EAE3',
            'circle-stroke-width':2,'circle-stroke-color':'#35443B'}});
 
-  map.addLayer({id:'day-dots', type:'circle', source:'labels',
-    paint:{'circle-radius':['interpolate',['linear'],['zoom'],6,5,12,10],
-           'circle-color':'#16241D','circle-stroke-width':2,'circle-stroke-color':'#E7EAE3'}});
-
-  map.addLayer({id:'day-nums', type:'symbol', source:'labels', minzoom:8,
-    layout:{'text-field':['get','marker'],'text-size':10,
-            'text-font':['Open Sans Bold','Arial Unicode MS Bold'],
-            'text-offset':[0,0.05],'text-allow-overlap':true},
+  // A plate wide enough for the text it carries — '8/14' needs more room than '1'
+  map.addLayer({id:'day-dots', type:'symbol', source:'labels',
+    layout:{
+      'text-field':['get','marker'],
+      'text-size':['interpolate',['linear'],['zoom'],6,10,12,13],
+      'text-font':['Open Sans Bold','Arial Unicode MS Bold'],
+      'text-padding':2,
+      'text-allow-overlap':true,
+      'icon-image':'day-plate',
+      'icon-text-fit':'both',
+      'icon-text-fit-padding':[5,8,5,8],
+      'icon-allow-overlap':true
+    },
     paint:{'text-color':'#E7EAE3'}});
 
   // Fit to everything on first paint
