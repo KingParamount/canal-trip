@@ -127,7 +127,8 @@ const map = new maplibregl.Map({
 });
 map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'bottom-right');
 
-const load = p => fetch(p).then(r => {
+const V = '2';   // bump this whenever you re-upload a .geojson
+const load = p => fetch(p + '?v=' + V).then(r => {
   if (!r.ok) throw new Error(p + ' — ' + r.status);
   return r.json();
 });
@@ -194,7 +195,10 @@ map.on('load', async () => {
 
   const popup = new maplibregl.Popup({closeButton:true, offset:14, maxWidth:'270px'});
 
-  const visitsOf = f => JSON.parse(f.properties.visits);
+  const visitsOf = f => {
+    try { return JSON.parse(f.properties.visits); }
+    catch (e) { return []; }
+  };
 
   function show(feature, seq) {
     const html = visitsOf(feature).map(v => {
