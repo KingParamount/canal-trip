@@ -72,6 +72,13 @@
   .maplibregl-popup-content .hd{
     font-family:"Zilla Slab",serif;font-weight:700;font-size:15px;margin-bottom:2px;
   }
+  .maplibregl-popup-content .visit + .visit{
+    border-top:2px solid var(--ink);margin-top:9px;padding-top:8px;
+  }
+  .maplibregl-popup-content .visit{opacity:.5}
+  .maplibregl-popup-content .visit.on,
+  .maplibregl-popup-content .visit:only-child{opacity:1}
+  .maplibregl-popup-content .sub{font-size:12px}
   .maplibregl-popup-content .dt{border-top:1px solid var(--plate-line);margin-top:6px;padding-top:5px}
   .maplibregl-popup-tip{display:none}
   .maplibregl-popup-close-button{font-size:17px;padding:0 6px}
@@ -93,8 +100,9 @@
 <div id="title" class="plate">
   <h1>Summer cruise<br>10th – 29th August</h1>
   <div class="rule"></div>
-  <p><b>149 miles · 137 locks</b> from the Grand Union to Birmingham and home,
-     plus a week loose on the <b>BCN</b>.</p>
+  <p><b>138 miles · 172 locks</b> from the Grand Union up to Birmingham and back,
+     plus a week loose on the <b>BCN</b>. Out and back the same way —
+     Atherstone locks are closed.</p>
 </div>
 
 <div id="legend" class="plate" aria-hidden="true">
@@ -171,7 +179,7 @@ map.on('load', async () => {
            'circle-color':'#16241D','circle-stroke-width':2,'circle-stroke-color':'#E7EAE3'}});
 
   map.addLayer({id:'day-nums', type:'symbol', source:'labels', minzoom:8,
-    layout:{'text-field':['to-string',['get','day']],'text-size':11,
+    layout:{'text-field':['get','marker'],'text-size':10,
             'text-font':['Open Sans Bold','Arial Unicode MS Bold'],
             'text-offset':[0,0.05],'text-allow-overlap':true},
     paint:{'text-color':'#E7EAE3'}});
@@ -186,12 +194,19 @@ map.on('load', async () => {
 
   const popup = new maplibregl.Popup({closeButton:true, offset:14, maxWidth:'270px'});
 
-  function show(feature) {
-    const p = feature.properties;
-    const lines = String(p.label).split('\n');
-    const html = '<div class="hd">' + lines[0] + '</div>' +
-      '<div>' + lines.slice(1).join('<br>') + '</div>' +
-      (p.locks ? '<div class="dt">' + p.locks + ' to the next stop</div>' : '');
+  const visitsOf = f => JSON.parse(f.properties.visits);
+
+  function show(feature, seq) {
+    const html = visitsOf(feature).map(v => {
+      const head = v.day.startsWith('Day') ? 'Start of ' + v.day : v.day;
+      const on = seq !== undefined && v.seq === seq;
+      return '<div class="visit' + (on ? ' on' : '') + '">' +
+        '<div class="hd">' + head + '</div>' +
+        '<div class="sub">' + v.date + '</div>' +
+        (v.crew.length ? '<div>' + v.crew.join('<br>') + '</div>' : '') +
+        (v.locks ? '<div class="dt">' + v.locks + ' to the next stop</div>' : '') +
+        '</div>';
+    }).join('');
     popup.setLngLat(feature.geometry.coordinates).setHTML(html).addTo(map);
   }
 
@@ -199,22 +214,24 @@ map.on('load', async () => {
   map.on('mouseenter', 'day-dots', () => map.getCanvas().style.cursor = 'pointer');
   map.on('mouseleave', 'day-dots', () => map.getCanvas().style.cursor = '');
 
-  // Day strip
+  // Day strip — one pill per day, in trip order
   const strip = document.getElementById('strip');
-  labels.features.forEach((f, i) => {
-    const head = String(f.properties.label).split('\n')[0];
-    const wander = /Days/.test(head);
+  const entries = [];
+  labels.features.forEach(f => visitsOf(f).forEach(v => entries.push({f, v})));
+  entries.sort((a, b) => a.v.seq - b.v.seq);
+
+  entries.forEach(({f, v}) => {
     const btn = document.createElement('button');
-    btn.className = 'day' + (wander ? ' wander' : '');
+    btn.className = 'day' + (/Days/.test(v.day) ? ' wander' : '');
     btn.type = 'button';
     btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('aria-label', head + ', ' + f.properties.date);
-    btn.textContent = f.properties.short || f.properties.date;
+    btn.setAttribute('aria-label', v.day + ', ' + v.date);
+    btn.textContent = v.short;
     btn.onclick = () => {
       strip.querySelectorAll('.day').forEach(d => d.setAttribute('aria-pressed','false'));
       btn.setAttribute('aria-pressed','true');
       map[REDUCED ? 'jumpTo' : 'flyTo']({center:f.geometry.coordinates, zoom:12.5, speed:1.1});
-      show(f);
+      show(f, v.seq);
     };
     strip.appendChild(btn);
   });
